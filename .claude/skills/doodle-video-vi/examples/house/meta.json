@@ -1,0 +1,16 @@
+{
+  "id": "house-demo",
+  "title": "Ngôi nhà nhỏ",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "durationInFrames": "auto",
+  "voice": {
+    "engine": "edge",
+    "name": "vi-VN-NamMinhNeural"
+  },
+  "cover": {
+    "hook": "Nhà của bạn có **vui** không?",
+    "sub": "Xem 8 giây nhé"
+  }
+}

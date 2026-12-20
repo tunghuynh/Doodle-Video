@@ -1,0 +1,20 @@
+[
+  {
+    "name": "hook",
+    "text": "Nhà của bạn có vui không?"
+  },
+  {
+    "name": "v1",
+    "text": "Xin chào các bạn!",
+    "pad": 0.9
+  },
+  {
+    "name": "v2",
+    "text": "Đây là ngôi nhà nhỏ của chúng mình.",
+    "pad": 1.0
+  },
+  {
+    "name": "v3",
+    "text": "Chúc bạn một ngày thật vui!"
+  }
+]

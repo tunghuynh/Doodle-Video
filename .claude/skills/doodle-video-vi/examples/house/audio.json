@@ -1,0 +1,75 @@
+{
+  "bpm": 112,
+  "music_gain": 0.55,
+  "melody_from_step": 4,
+  "sfx": [
+    {
+      "type": "pop",
+      "at": "hook",
+      "gain": 0.5
+    },
+    {
+      "type": "scratch",
+      "at": "v1-0.17",
+      "d": 0.45,
+      "gain": 0.1
+    },
+    {
+      "type": "scratch",
+      "at": "v1+0.65",
+      "d": 0.5,
+      "gain": 0.1
+    },
+    {
+      "type": "pop",
+      "at": "v1+0.4",
+      "gain": 0.5
+    },
+    {
+      "type": "sparkle",
+      "at": "v2-0.35",
+      "gain": 0.35
+    },
+    {
+      "type": "scratch",
+      "at": "v2+0.05",
+      "d": 0.5,
+      "gain": 0.08
+    },
+    {
+      "type": "scratch",
+      "at": "v2+0.6",
+      "d": 0.6,
+      "gain": 0.08
+    },
+    {
+      "type": "sparkle",
+      "at": "v3-0.9",
+      "gain": 0.3
+    },
+    {
+      "type": "pop",
+      "at": "v3-0.15",
+      "f0": 500,
+      "f1": 160,
+      "d": 0.2,
+      "gain": 0.6
+    },
+    {
+      "type": "boing",
+      "at": "v3+0.2",
+      "gain": 0.35
+    },
+    {
+      "type": "boing",
+      "at": "v3+0.7",
+      "gain": 0.35
+    },
+    {
+      "type": "whoosh",
+      "at": "v3+0.05",
+      "d": 0.6,
+      "gain": 0.2
+    }
+  ]
+}
