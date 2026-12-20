@@ -17,7 +17,7 @@ Neo thời gian (dùng được ở audio.json "at" và trong scene qua lineFram
 import re
 from pathlib import Path
 
-from .core import Video, log, warn, write_json
+from .core import Video, log, strip_tags, warn, write_json
 from .tts import duration
 
 DEFAULT_TIMING = {"lead": 0.3, "gap": 0.35, "tail": 0.9}
@@ -67,7 +67,7 @@ def build(v: Video):
         if wav.exists():
             return duration(wav)
         est = True
-        return estimate(ln["text"])
+        return estimate(strip_tags(ln["text"]))
 
     cover = meta.get("cover")
     cover_s, hook_name = 0.0, None
@@ -105,7 +105,7 @@ def build(v: Video):
             if ln["name"] == hook_name:
                 continue
             s, e = lines[ln["name"]]["start"], lines[ln["name"]]["end"]
-            for a, b, c in chunk_caption(ln["text"], s, e, max_chars):
+            for a, b, c in chunk_caption(strip_tags(ln["text"]), s, e, max_chars):
                 caps.append({"startFrame": round(a * fps), "endFrame": round(b * fps), "text": c})
     tl = {"fps": fps, "duration": round(total, 3), "durationInFrames": nframes, "estimated": est,
           "lines": lines, "captions": caps, "captionY": cap_cfg.get("y", 0.78),

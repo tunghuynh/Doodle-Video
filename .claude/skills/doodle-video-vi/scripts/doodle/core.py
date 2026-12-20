@@ -21,6 +21,14 @@ def log(*a):
     print("•", *a, flush=True)
 
 
+TAG_RE = re.compile(r"\s*\[[^\[\]]+\]")
+
+
+def strip_tags(text):
+    """Bỏ mọi tag cảm xúc dạng [cười] [thở dài]… (cho phụ đề, ước lượng thời gian, engine không hỗ trợ tag)."""
+    return re.sub(r"\s+([,.!?;:])", r"\1", TAG_RE.sub("", text)).strip()
+
+
 def warn(msg):
     """Mọi cảnh báo dùng đúng một dấu hiệu "⚠ CẢNH BÁO" để agent nhận ra và báo người dùng."""
     WARNINGS.append(msg)

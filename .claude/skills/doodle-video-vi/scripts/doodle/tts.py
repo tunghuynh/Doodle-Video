@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import gemini
-from .core import CONFIG, HOME, MODELS, VIDEOS, Video, ensure_pip, log, read_json, sh, sha, voice_config, warn, die
+from .core import CONFIG, HOME, MODELS, TAG_RE, strip_tags, VIDEOS, Video, ensure_pip, log, read_json, sh, sha, voice_config, warn, die
 
 TRIM_VERSION = "t1"  # đổi khi đổi thuật toán cắt lặng → tạo lại cache
 
@@ -58,12 +58,41 @@ def duration(path):
         return w.getnframes() / w.getframerate()
 
 
+# ---------- tag cảm xúc: [cười] [thở dài] [hắng giọng] [hắt hơi] [ho] ----------
+# Viết trong lines.json bằng tiếng Việt; mỗi engine nhận theo cách riêng, engine không hỗ trợ thì bỏ tag (kèm cảnh báo).
+TAG_VIENEU = {"cười", "thở dài", "hắng giọng"}  # token cảm xúc gốc của VieNeu
+TAG_GEMINI = {"cười": "laugh", "thở dài": "sigh", "hắng giọng": "throat-clearing", "hắt hơi": "sneeze", "ho": "cough",
+              "thở": "breath", "ngập ngừng": "short pause", "ngừng": "long pause"}
+
+
+def prepare_text(engine, text, cfg, dropped):
+    """Trả về lời đã đổi tag theo engine; tag bị bỏ ghi vào `dropped`."""
+    def fix(m):
+        name = m.group(0).strip()[1:-1].strip().lower()
+        if engine == "vieneu" and name in TAG_VIENEU:
+            return f" [{name}]"
+        if engine == "gemini" and name in TAG_GEMINI:
+            en = TAG_GEMINI[name]
+            return f" <{en}>" if cfg["gemini"].get("prompt_mode") == "metadata" else f" [{en}]"
+        dropped.add(name)
+        return ""
+    return re.sub(r"\s+([,.!?;:])", r"\1", TAG_RE.sub(fix, text)).strip()
+
+
+def report_dropped(engine, dropped):
+    if dropped:
+        warn(f"engine {engine} không hỗ trợ tag {', '.join('[' + t + ']' for t in sorted(dropped))} — đã bỏ khỏi lời đọc (phụ đề luôn bỏ tag).")
+
+
 # ---------- engine: edge ----------
 def run_edge(lines, outdir, cfg, video):
     ensure_pip("edge_tts", "edge-tts")
     import edge_tts  # noqa: PLC0415
 
     e = cfg["edge"]
+    dropped = set()
+    lines = [{**it, "text": prepare_text("edge", it["text"], cfg, dropped)} for it in lines]  # bản sao, không sửa video.lines
+    report_dropped("edge", dropped)
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None  # aiohttp bỏ qua proxy env
 
     async def one(item):
@@ -141,15 +170,17 @@ def gemini_audio(resp, default_rate):
 def run_gemini(lines, outdir, cfg, video):
     g = cfg["gemini"]
     tpl = gemini_profile(video).read_text(encoding="utf-8")
+    dropped = set()
     for item in lines:
         try:
-            resp = gemini.generate(g["model"], gemini_body(g, item["text"], tpl))
+            resp = gemini.generate(g["model"], gemini_body(g, prepare_text("gemini", item["text"], cfg, dropped), tpl))
         except gemini.ApiError as e:
             if e.kind == "nokey":
                 raise TtsError("thiếu API key (điền config/tts.local.json hoặc đặt GEMINI_API_KEY)")
             raise TtsError(f"gọi Gemini lỗi ở câu {item['name']}: {e} (kiểm tra key, model và tên miền "
                            "generativelanguage.googleapis.com đã được cho phép)")
         (outdir / f"{item['name']}.wav").write_bytes(gemini_audio(resp, int(g.get("sample_rate", 24000))))
+    report_dropped("gemini", dropped)
 
 
 # ---------- engine: zerotts (offline, CPU) ----------
@@ -188,8 +219,9 @@ def run_zerotts(lines, outdir, cfg, video):
     log("ZeroTTS chạy CPU, chậm (~4x thời gian thực trên 2 lõi) — chờ chút…")
     tts = ZeroTTS.from_pretrained(str(zerotts_dir()))
     sr = tts.sample_rate
+    dropped = set()
     for item in lines:
-        text = normalize_vi_text(item["text"])
+        text = normalize_vi_text(prepare_text("zerotts", item["text"], cfg, dropped))
         parts = [text]
         if len(text) > ZT_LONG:
             parts = [clean_segment_punctuation(x) for x in chunk_text(normalize_punctuation(text), max_chunk_sec=15)]
@@ -198,6 +230,7 @@ def run_zerotts(lines, outdir, cfg, video):
             a = np.asarray(tts.synthesize(part, voice=z["voice"], cfg_scale=float(z["cfg_scale"]))).reshape(-1)
             out += [a.astype(np.float32), np.zeros(int(0.15 * sr), np.float32)]
         write_wav(outdir / f"{item['name']}.wav", np.concatenate(out[:-1]), sr)
+    report_dropped("zerotts", dropped)
 
 
 # ---------- engine: vieneu (VieNeu-TTS-Rust, offline, CPU, 48 kHz) ----------
@@ -234,14 +267,16 @@ def ensure_vieneu(model):
 def run_vieneu(lines, outdir, cfg, video):
     v = cfg["vieneu"]
     ensure_vieneu(v["model"])
+    dropped = set()
     for item in lines:
         out = outdir / f"{item['name']}.wav"
         r = subprocess.run([str(vieneu_bin()), "speak", "--model", v["model"], "-v", v["voice"], "--seed", str(v["seed"]),
-                            "-t", item["text"], "-o", str(out)], capture_output=True, text=True)
+                            "-t", prepare_text("vieneu", item["text"], cfg, dropped), "-o", str(out)], capture_output=True, text=True)
         if r.returncode or not out.exists():
             raise TtsError(f"vieneu lỗi: {(r.stderr or r.stdout).strip()[-200:]}")
         x, sr = read_wav(out)
         write_wav(out, x, sr)
+    report_dropped("vieneu", dropped)
 
 
 ENGINES = {"edge": run_edge, "gemini": run_gemini, "zerotts": run_zerotts, "vieneu": run_vieneu}
