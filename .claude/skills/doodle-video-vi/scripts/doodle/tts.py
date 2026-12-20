@@ -280,7 +280,7 @@ def run_vieneu(lines, outdir, cfg, video):
 
 
 ENGINES = {"edge": run_edge, "gemini": run_gemini, "zerotts": run_zerotts, "vieneu": run_vieneu}
-CHAINS = {"gemini": ["gemini", "edge", "zerotts"], "edge": ["edge", "zerotts"], "zerotts": ["zerotts", "edge"],
+CHAINS = {"gemini": ["gemini", "vieneu"], "edge": ["edge", "zerotts"], "zerotts": ["zerotts", "edge"],
           "vieneu": ["vieneu", "edge"]}
 
 

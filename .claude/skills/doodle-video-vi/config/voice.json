@@ -1,5 +1,5 @@
 {
-  "engine": "edge",
+  "engine": "gemini",
   "fallback": true,
   "edge": {
     "name": "vi-VN-NamMinhNeural",
@@ -7,10 +7,10 @@
     "pitch": "+0Hz"
   },
   "gemini": {
-    "model": "gemini-3.1-flash-tts-preview",
+    "model": "gemini-3.8-flash-tts",
     "voice": "Orus",
-    "prompt_mode": "profile",
-    "style": "ấm áp, rõ ràng, tự tin, chuyên nghiệp, giọng nam miền Bắc, không đọc như robot",
+    "prompt_mode": "metadata",
+    "style": "giọng nam miền Bắc Việt Nam (Hà Nội), phát âm chuẩn, ấm áp, rõ ràng, tự tin, tự nhiên",
     "sample_rate": 24000
   },
   "qa": {

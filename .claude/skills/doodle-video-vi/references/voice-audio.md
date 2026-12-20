@@ -1,19 +1,20 @@
 # Giọng đọc, key, mạng, QA
 
 ## Chọn engine
-`meta.json` → `"voice": {"engine": "edge"|"zerotts"|"gemini", …}` hoặc `build.py all <slug> --engine gemini` (một lần). Mặc định và các giá trị ghi trong `config/voice.json`; `meta.voice` chỉ cần ghi phần khác mặc định.
+`meta.json` → `"voice": {"engine": "gemini"|"vieneu"|"edge"|"zerotts", …}` hoặc `build.py all <slug> --engine gemini` (một lần). Mặc định và các giá trị ghi trong `config/voice.json`; `meta.voice` chỉ cần ghi phần khác mặc định.
 
 | Engine | Ghi chú | Tên miền cần cho phép (claude.ai > Settings > Capabilities) |
 |---|---|---|
-| `edge` (mặc định) | miễn phí, không key. `name`: `vi-VN-NamMinhNeural` nam / `vi-VN-HoaiMyNeural` nữ; `rate` "-10%"/"+10%"; `pitch` "-5Hz". Không chính thức, có thể hỏng | `speech.platform.bing.com` |
-| `gemini` | cần key. `model`, `voice` (Orus…), `prompt_mode`, `style` | `generativelanguage.googleapis.com` |
+| `edge` | miễn phí, không key. `name`: `vi-VN-NamMinhNeural` nam / `vi-VN-HoaiMyNeural` nữ; `rate` "-10%"/"+10%"; `pitch` "-5Hz". Không chính thức, có thể hỏng | `speech.platform.bing.com` |
+| `gemini` (mặc định) | cần key. `model`, `voice` (Orus…), `prompt_mode`, `style` | `generativelanguage.googleapis.com` |
+| `vieneu` | offline (VieNeu-TTS-Rust, 48 kHz, CPU nhanh ~0,3x thời gian thực). `voice`: slug như `hai_dang` (nam Bắc), `thien_minh`, `quang_minh`; `vieneu voices` liệt kê 33 giọng có nhãn Bắc/Trung/Nam. Tag `[cười] [thở dài] [hắng giọng]`. Tải file chạy ~16 MB + model q8 ~190 MB một lần mỗi chat | `github.com`, `huggingface.co`, `*.hf.co` |
 | `zerotts` | offline, CPU, tiếng Việt (MIT). `voice`: nữ `maichi` `baotrang` `kimoanh` `hamy`, nam `giahuy` `huuduc` `quangminh` `tiendat`; `cfg_scale` 1.0. Chậm ~4x thời gian thực (2 lõi); model ~1 GB tải một lần mỗi chat (`snapshot_download` vào `models/zerotts`). Tự chuẩn hoá số/ngày; câu >200 ký tự được cắt đoạn | `huggingface.co`, `hf.co`, `*.hf.co` |
 
-Chuỗi dự phòng gemini → edge → zerotts (zerotts → edge) kèm "⚠ CẢNH BÁO"; `"fallback": false` để dừng thay vì đổi giọng. Mọi câu được cắt lặng đầu/cuối; cache theo từng câu (đổi một câu chỉ tạo lại câu đó, đổi giọng/cấu hình tạo lại tất cả).
+Chuỗi dự phòng gemini → vieneu (vieneu → edge, zerotts → edge, edge → zerotts) kèm "⚠ CẢNH BÁO"; `"fallback": false` để dừng thay vì đổi giọng. Mọi câu được cắt lặng đầu/cuối; cache theo từng câu (đổi một câu chỉ tạo lại câu đó, đổi giọng/cấu hình tạo lại tất cả).
 
 ## Gemini TTS
 - `prompt_mode: "profile"` (mặc định): mẫu `config/gemini-profile.md` (AUDIO PROFILE / THE SCENE / DIRECTOR'S NOTES / TRANSCRIPT, `{text}` = lời từng câu); voice qua `prebuiltVoiceConfig.voiceName`. Profile riêng cho một video: `voice-profile.md` cạnh `scene.tsx` (được đóng gói vào zip).
-- `prompt_mode: "metadata"`: `text` chỉ là lời, phong cách ở `speech_metadata.style`, `voiceConfig.voice`. Google khuyên cho model `gemini-3.8-*`; model cũ (`gemini-3.1-flash-tts-preview`, mặc định hiện tại) dùng `profile`.
+- `prompt_mode: "metadata"`: `text` chỉ là lời, phong cách ở `speech_metadata.style`, `voiceConfig.voice`. Google khuyên cho model `gemini-3.8-*`; model cũ (`gemini-3.1-flash-tts-preview`) dùng `profile`; mặc định hiện tại là `gemini-3.8-flash-tts` + `metadata`.
 - Mỗi câu một lần gọi (thử lại 429/5xx). Nhận WAV có header lẫn PCM L16 thô. Ngữ điệu giữa các câu có thể hơi khác nhau.
 - Đã kiểm thử với API thật và server giả (profile/metadata, 429, thiếu key, key sai, phản hồi không có audio).
 

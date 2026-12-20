@@ -36,7 +36,7 @@ Mọi video mở đầu bằng ảnh bìa thể hiện hook (câu gây tò mò/l
 - **Dọc 9:16**, 720x1280, 30 fps. Ngang chỉ khi người dùng nói rõ. Vùng an toàn x 60–620, y 160–1050; **phụ đề nằm y≈1000** nên nội dung chính để cao hơn.
 - **Nét vẽ tay tĩnh, không rung**: `Draw` và nhân vật tự ngoằn nghèo nhẹ qua `sketch()`; không dùng filter nhiễu động (gây nhấp nháy).
 - **Watermark "tunghuynh.net"** ở dưới cùng: `DoodleCanvas` tự thêm; chỉ `watermark={false}` khi người dùng nói rõ bỏ. Chữ và phụ đề dùng font viết tay Pangolin (đủ dấu Việt). Phụ đề bật mặc định (`meta.captions.enabled=false` để tắt).
-- Giọng: `edge` (mặc định) | `zerotts` | `gemini`; người dùng chọn tuỳ ý, đổi một lần bằng `--engine`. Lỗi thì tự rơi gemini → edge → zerotts (zerotts → edge). zerotts chạy offline trên CPU, chậm (~4x thời gian thực trên 2 lõi), model ~1 GB tải lại ở mỗi chat mới.
+- Giọng: `gemini` (mặc định, nam miền Bắc Orus) | `vieneu` | `edge` | `zerotts`; đổi một lần bằng `--engine`. Lỗi thì tự rơi gemini → vieneu (vieneu → edge, zerotts → edge). Tag cảm xúc `[cười] [thở dài] [hắng giọng]` trong lines.json: gemini/vieneu nhận, edge/zerotts bỏ (có cảnh báo), phụ đề luôn bỏ tag. zerotts chạy offline trên CPU, chậm (~4x thời gian thực trên 2 lõi), model ~1 GB tải lại ở mỗi chat mới.
 - **Mọi dòng "⚠ CẢNH BÁO" trong kết quả PHẢI báo người dùng** (đổi giọng dự phòng, giọng lệch lời, âm lượng…).
 - **API key Gemini**: chỉ ở `GEMINI_API_KEY` hoặc `config/tts.local.json`. Không in ra, không ghi vào scene/zip/bộ nhớ/tin nhắn/lệnh hiển thị; không đòi người dùng dán key vào chat.
 - Video ngắn 8–20 s; render đầy đủ một lần sau khi xem `still`. Tên file giao chỉ gồm chữ, số, khoảng trắng, `. _ -`.
