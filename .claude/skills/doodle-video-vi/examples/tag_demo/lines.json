@@ -1,0 +1,20 @@
+[
+ {
+  "name": "hook",
+  "text": "Quantum computer là gì?"
+ },
+ {
+  "name": "v1",
+  "text": "[hắng giọng] Máy tính thường dùng bit, chỉ là không hoặc một. [hắt hơi]",
+  "pad": 0.6
+ },
+ {
+  "name": "v2",
+  "text": "Còn quantum computer dùng qubit, vừa không, vừa một! [cười]",
+  "pad": 0.6
+ },
+ {
+  "name": "v3",
+  "text": "Nhờ superposition, bài toán khó giải nhanh hơn. [thở dài] Nghe như phép thuật, đúng không?"
+ }
+]
