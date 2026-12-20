@@ -1,4 +1,4 @@
-"""Tạo giọng đọc: 3 engine (gemini, edge, zerotts) + chuỗi dự phòng + cache theo từng câu.
+"""Tạo giọng đọc: 4 engine (gemini, edge, zerotts, vieneu) + chuỗi dự phòng + cache theo từng câu.
 
 Mọi engine ghi build/voice/<tên câu>.wav (mono 16-bit). Sau đó dùng chung một bước cắt lặng đầu/cuối
 để thời lượng câu phản ánh đúng phần có tiếng (timeline dựa vào đó).
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import gemini
-from .core import CONFIG, MODELS, VIDEOS, Video, ensure_pip, log, read_json, sh, sha, voice_config, warn, die
+from .core import CONFIG, HOME, MODELS, VIDEOS, Video, ensure_pip, log, read_json, sh, sha, voice_config, warn, die
 
 TRIM_VERSION = "t1"  # đổi khi đổi thuật toán cắt lặng → tạo lại cache
 
@@ -200,8 +200,53 @@ def run_zerotts(lines, outdir, cfg, video):
         write_wav(outdir / f"{item['name']}.wav", np.concatenate(out[:-1]), sr)
 
 
-ENGINES = {"edge": run_edge, "gemini": run_gemini, "zerotts": run_zerotts}
-CHAINS = {"gemini": ["gemini", "edge", "zerotts"], "edge": ["edge", "zerotts"], "zerotts": ["zerotts", "edge"]}
+# ---------- engine: vieneu (VieNeu-TTS-Rust, offline, CPU, 48 kHz) ----------
+VIENEU_URL = "https://github.com/vuisme/VieNeu-TTS-Rust/releases/latest/download/vieneu-linux-x86_64.tar.gz"
+
+
+def vieneu_bin():
+    return HOME / "vieneu" / "vieneu"
+
+
+def ensure_vieneu(model):
+    """Tải file chạy (~16 MB, github.com) + model (~190 MB cho q8, huggingface.co) một lần."""
+    b = vieneu_bin()
+    if not b.exists():
+        log("tải VieNeu-TTS-Rust (một lần mỗi chat)…")
+        tgz = HOME / "vieneu.tgz"
+        try:
+            sh(["curl", "-fsSL", "-o", str(tgz), VIENEU_URL])
+            sh(["tar", "-xzf", str(tgz), "-C", str(HOME)])
+            (HOME / "vieneu-linux-x86_64").rename(HOME / "vieneu")
+            tgz.unlink()
+        except (subprocess.CalledProcessError, OSError) as e:
+            raise TtsError(f"không tải được VieNeu-TTS-Rust ({type(e).__name__}); cần github.com")
+    info = subprocess.run([str(b), "info"], capture_output=True, text=True).stdout
+    tag = "Model Q8 GGUF" if model == "q8" else "Model Base"
+    if not re.search(tag + r"\s*:.*true", info):
+        log(f"tải model VieNeu '{model}' (một lần mỗi chat, cần huggingface.co)…")
+        try:
+            sh([str(b), "download", "--model", model])
+        except subprocess.CalledProcessError:
+            raise TtsError("không tải được model VieNeu; cần cho phép huggingface.co, hf.co và *.hf.co")
+
+
+def run_vieneu(lines, outdir, cfg, video):
+    v = cfg["vieneu"]
+    ensure_vieneu(v["model"])
+    for item in lines:
+        out = outdir / f"{item['name']}.wav"
+        r = subprocess.run([str(vieneu_bin()), "speak", "--model", v["model"], "-v", v["voice"], "--seed", str(v["seed"]),
+                            "-t", item["text"], "-o", str(out)], capture_output=True, text=True)
+        if r.returncode or not out.exists():
+            raise TtsError(f"vieneu lỗi: {(r.stderr or r.stdout).strip()[-200:]}")
+        x, sr = read_wav(out)
+        write_wav(out, x, sr)
+
+
+ENGINES = {"edge": run_edge, "gemini": run_gemini, "zerotts": run_zerotts, "vieneu": run_vieneu}
+CHAINS = {"gemini": ["gemini", "edge", "zerotts"], "edge": ["edge", "zerotts"], "zerotts": ["zerotts", "edge"],
+          "vieneu": ["vieneu", "edge"]}
 
 
 def line_hash(engine, cfg, text, video):
@@ -209,6 +254,8 @@ def line_hash(engine, cfg, text, video):
         part = (json.dumps(cfg["gemini"], sort_keys=True), gemini_profile(video))
     elif engine == "edge":
         part = (json.dumps(cfg["edge"], sort_keys=True),)
+    elif engine == "vieneu":
+        part = (json.dumps(cfg["vieneu"], sort_keys=True),)
     else:
         part = (json.dumps(cfg["zerotts"], sort_keys=True),)
     return sha(text, engine, TRIM_VERSION, *part)

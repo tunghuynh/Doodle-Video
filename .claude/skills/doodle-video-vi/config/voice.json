@@ -21,5 +21,10 @@
   "zerotts": {
     "voice": "maichi",
     "cfg_scale": 1.0
+  },
+  "vieneu": {
+    "voice": "hai_dang",
+    "model": "q8",
+    "seed": 7
   }
 }

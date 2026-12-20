@@ -9,7 +9,7 @@
   build.py list                        liệt kê video
   build.py prep [--zerotts]            cài sẵn bộ công cụ (+ model zerotts) — dùng trong script thiết lập môi trường
 
-opts:  --engine gemini|edge|zerotts   đổi giọng cho lần chạy này (không sửa meta.json)
+opts:  --engine gemini|edge|zerotts|vieneu   đổi giọng cho lần chạy này (không sửa meta.json)
        --final                      bản cuối: 1080x1920, crf 18 (nên dùng cho bản giao)
        --scale 1.5                  hệ số phóng tuỳ ý (mặc định 1.0 = 720x1280)
        --qa                         thêm kiểm tra phiên âm bằng Gemini (cần key)
@@ -81,7 +81,7 @@ def main():
         s.add_argument("--scale", type=float, default=1.0)
         s.add_argument("--final", action="store_true")
         s.add_argument("--qa", action="store_true")
-        s.add_argument("--engine", choices=["gemini", "edge", "zerotts"])
+        s.add_argument("--engine", choices=["gemini", "edge", "zerotts", "vieneu"])
     a = p.parse_args()
 
     if a.cmd == "new":
