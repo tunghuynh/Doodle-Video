@@ -7,7 +7,7 @@
   build.py voice|timeline|mix|render|mux|cover|pack|qa <slug>   chạy riêng từng bước
   build.py restore <file-source.zip>   dựng lại video từ gói mã nguồn
   build.py list                        liệt kê video
-  build.py prep [--zerotts]            cài sẵn bộ công cụ (+ model zerotts) — dùng trong script thiết lập môi trường
+  build.py prep [--zerotts] [--vieneu] cài sẵn bộ công cụ (+ model zerotts / vieneu) — dùng trong script thiết lập môi trường
 
 opts:  --engine gemini|edge|zerotts|vieneu   đổi giọng cho lần chạy này (không sửa meta.json)
        --final                      bản cuối: 1080x1920, crf 18 (nên dùng cho bản giao)
@@ -67,7 +67,9 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("new").add_argument("slug")
     sub.add_parser("list")
-    sub.add_parser("prep").add_argument("--zerotts", action="store_true")
+    sp = sub.add_parser("prep")
+    sp.add_argument("--zerotts", action="store_true")
+    sp.add_argument("--vieneu", action="store_true")
     s = sub.add_parser("restore")
     s.add_argument("zip")
     s.add_argument("--force", action="store_true")
@@ -93,6 +95,8 @@ def main():
         tts.ensure_pip("edge_tts", "edge-tts")
         if a.zerotts:
             tts.ensure_zerotts()
+        if a.vieneu:
+            tts.ensure_vieneu("q8")
         return log("sẵn sàng")
     if a.cmd == "restore":
         return render.restore(a.zip, a.force)
