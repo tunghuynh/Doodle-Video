@@ -81,7 +81,7 @@ def main():
         s.add_argument("--scale", type=float, default=1.0)
         s.add_argument("--final", action="store_true")
         s.add_argument("--qa", action="store_true")
-        s.add_argument("--engine", choices=["gemini", "edge", "zerotts"])
+        s.add_argument("--engine", choices=["gemini", "edge", "zerotts", "vieneu"])
     a = p.parse_args()
 
     if a.cmd == "new":

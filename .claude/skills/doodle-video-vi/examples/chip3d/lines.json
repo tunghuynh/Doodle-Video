@@ -1,8 +1,43 @@
 [
- {"name":"hook","text":"Ban ngày ngoan, đêm xoẹt xoẹt!"},
- {"name":"v1","text":"Đây là Chíp. Ban ngày, bé ngủ im thin thít.","pad":0.4},
- {"name":"v2","text":"Tối đến, Bin tắt đèn rồi leo lên giường.","pad":1.6},
- {"name":"v3","text":"Đèn vừa tắt, Chíp nhảy lên bánh xe, chạy không ngừng!","pad":1.0},
- {"name":"v4","text":"Xoẹt xoẹt suốt đêm. Bin bật dậy: Ồn quá!","pad":0.6},
- {"name":"v5","text":"Vậy mà bế Chíp lên, là hết giận liền.","pad":2.2}
+ {
+  "name": "hook",
+  "text": "Ban ngày ngoan, đêm xoẹt xoẹt!",
+  "say": "Ban ngày thì ngoan lắm... mà đêm là xoẹt xoẹt luôn! [cười]",
+  "tempo": 1.04
+ },
+ {
+  "name": "v1",
+  "text": "Đây là Chíp, bạn của mình. Ban ngày, Chíp ngủ im thin thít.",
+  "say": "Đây là Chíp, bạn của mình nè! Ban ngày, Chíp ngủ im thin thít luôn.",
+  "pad": 0.4,
+  "tempo": 0.98
+ },
+ {
+  "name": "v2",
+  "text": "Tối đến, mình tắt đèn rồi leo lên giường.",
+  "say": "Tối đến... mình tắt đèn, rồi nhẹ nhàng leo lên giường.",
+  "pad": 1.6,
+  "tempo": 0.92
+ },
+ {
+  "name": "v3",
+  "text": "Đèn vừa tắt, Chíp nhảy lên bánh xe, chạy không ngừng!",
+  "say": "Ơ kìa! Đèn vừa tắt... Chíp nhảy tót lên bánh xe, chạy không ngừng luôn!",
+  "pad": 1.0,
+  "tempo": 1.08
+ },
+ {
+  "name": "v4",
+  "text": "Xoẹt xoẹt suốt đêm. Mình bật dậy: Ồn quá đi!",
+  "say": "Xoẹt xoẹt, xoẹt xoẹt suốt đêm. Mình bật dậy: Trời ơi, ồn quá đi!",
+  "pad": 0.6,
+  "tempo": 1.02
+ },
+ {
+  "name": "v5",
+  "text": "Vậy mà chỉ cần bế Chíp lên, là mình hết giận liền.",
+  "say": "Vậy mà, chỉ cần bế Chíp lên thôi, là mình hết giận liền luôn!",
+  "pad": 2.2,
+  "tempo": 0.96
+ }
 ]

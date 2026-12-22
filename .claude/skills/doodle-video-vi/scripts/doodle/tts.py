@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from . import gemini
-from .core import CONFIG, MODELS, VIDEOS, Video, ensure_pip, log, read_json, sh, sha, voice_config, warn, die
+from .core import CONFIG, HOME, MODELS, VIDEOS, Video, ensure_pip, log, read_json, sh, sha, voice_config, warn, write_json, die
 
 TRIM_VERSION = "t1"  # đổi khi đổi thuật toán cắt lặng → tạo lại cache
 
@@ -200,8 +200,44 @@ def run_zerotts(lines, outdir, cfg, video):
         write_wav(outdir / f"{item['name']}.wav", np.concatenate(out[:-1]), sr)
 
 
-ENGINES = {"edge": run_edge, "gemini": run_gemini, "zerotts": run_zerotts}
-CHAINS = {"gemini": ["gemini", "edge", "zerotts"], "edge": ["edge", "zerotts"], "zerotts": ["zerotts", "edge"]}
+# ---------- engine: vieneu (offline, CPU) ----------
+def vieneu_python():
+    """VieNeu cần tokenizers < 1.0 nên cài vào venv riêng, cài một lần."""
+    venv = HOME / "vieneu-venv"
+    py = venv / "bin" / "python"
+    if not (venv / ".ok").exists():
+        log("cài VieNeu-TTS vào venv riêng (một lần)…")
+        sh([sys.executable, "-m", "venv", str(venv)])
+        sh([str(py), "-m", "pip", "install", "-q", "vieneu==3.9.0", "tokenizers<1.0"])
+        (venv / ".ok").touch()
+    return py
+
+
+def run_vieneu(lines, outdir, cfg, video):
+    """VieNeu-TTS. `pitch` > 1 nâng cao độ + formant (nghe trẻ con hơn), `tempo` là tốc độ.
+    Mỗi câu trong lines.json có thể thêm "say" (bản để đọc, chứa [cười] / [thở dài]; phụ đề vẫn dùng "text"),
+    "pitch", "tempo" để diễn cảm riêng."""
+    c = cfg["vieneu"]
+    jobs = outdir / "vieneu-jobs.json"
+    write_json(jobs, {"voice": c["name"], "temperature": float(c.get("temperature", 0.8)),
+                      "items": [{"text": ln.get("say", ln["text"]), "out": str(outdir / f"{ln['name']}.raw.wav")}
+                                for ln in lines]})
+    log("VieNeu-TTS chạy CPU (lần đầu phải tải model)…")
+    sh([str(vieneu_python()), "-I", str(Path(__file__).with_name("vieneu_worker.py")), str(jobs)])
+    for ln in lines:
+        raw = outdir / f"{ln['name']}.raw.wav"
+        pitch = float(ln.get("pitch", c.get("pitch", 1.0)))
+        tempo = float(ln.get("tempo", c.get("tempo", 1.0)))
+        sr = read_wav(raw)[1]
+        flt = f"asetrate={round(sr * pitch)},aresample={sr},atempo={tempo / pitch:.4f}"
+        sh(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", flt, "-ac", "1", "-c:a", "pcm_s16le",
+            str(outdir / f"{ln['name']}.wav")])
+        raw.unlink()
+    jobs.unlink()
+
+
+ENGINES = {"vieneu": run_vieneu, "edge": run_edge, "gemini": run_gemini, "zerotts": run_zerotts}
+CHAINS = {"vieneu": ["vieneu", "edge", "zerotts"], "gemini": ["gemini", "edge", "zerotts"], "edge": ["edge", "zerotts"], "zerotts": ["zerotts", "edge"]}
 
 
 def line_hash(engine, cfg, text, video):
@@ -209,6 +245,8 @@ def line_hash(engine, cfg, text, video):
         part = (json.dumps(cfg["gemini"], sort_keys=True), gemini_profile(video))
     elif engine == "edge":
         part = (json.dumps(cfg["edge"], sort_keys=True),)
+    elif engine == "vieneu":
+        part = (json.dumps(cfg["vieneu"], sort_keys=True),)
     else:
         part = (json.dumps(cfg["zerotts"], sort_keys=True),)
     return sha(text, engine, TRIM_VERSION, *part)
@@ -224,7 +262,8 @@ def synth(video: Video, engine=None):
     done = video.stamp("voice", {})
     used = None
     for i, eng in enumerate(chain):
-        hashes = {ln["name"]: line_hash(eng, cfg, ln["text"], video) for ln in video.lines}
+        hashes = {ln["name"]: line_hash(eng, cfg, json.dumps(ln, ensure_ascii=False, sort_keys=True) if eng == "vieneu"
+                                        else ln["text"], video) for ln in video.lines}
         todo = [ln for ln in video.lines if done.get(ln["name"]) != hashes[ln["name"]]
                 or not (outdir / f"{ln['name']}.wav").exists()]
         if not todo:
