@@ -1,0 +1,5 @@
+{
+ "id": "chip3d", "title": "Chíp 3D", "width": 720, "height": 1280, "fps": 30, "durationInFrames": "auto",
+ "voice": {"engine": "edge", "name": "vi-VN-HoaiMyNeural"},
+ "cover": {"hook": "Ban ngày **ngoan**,\nđêm **xoẹt xoẹt**!", "sub": "Chíp, bé hamster khó chiều"}
+}

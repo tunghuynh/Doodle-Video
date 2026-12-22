@@ -41,3 +41,6 @@ Mọi video mở đầu bằng ảnh bìa thể hiện hook (câu gây tò mò/l
 - **API key Gemini**: chỉ ở `GEMINI_API_KEY` hoặc `config/tts.local.json`. Không in ra, không ghi vào scene/zip/bộ nhớ/tin nhắn/lệnh hiển thị; không đòi người dùng dán key vào chat.
 - Video ngắn 8–20 s; render đầy đủ một lần sau khi xem `still`. Tên file giao chỉ gồm chữ, số, khoảng trắng, `. _ -`.
 - Chưa nghe/xem được gì thì nói rõ, không tuyên bố đã nghe thử.
+
+## Cảnh 3D toon (Three.js)
+Khi người dùng muốn hoạt hình 3D: xem `examples/chip3d/` (nhân vật chibi, phòng, camera di chuyển, viền nét tay). Dùng `ThreeCanvas` từ `@remotion/three` đặt trong `<foreignObject>`; mọi chuyển động tính từ `useCurrentFrame()` (không dùng `useFrame`). `still`/`render` tự bật `--gl=swangle`; render chậm hơn 2D (video ~25 s ở 1080x1920 mất khoảng 3–4 phút).
