@@ -11,7 +11,8 @@
     "voice": "Orus",
     "prompt_mode": "profile",
     "style": "ấm áp, rõ ràng, tự tin, chuyên nghiệp, giọng nam miền Bắc, không đọc như robot",
-    "sample_rate": 24000
+    "sample_rate": 24000,
+    "tempo": 1.0
   },
   "qa": {
     "model": "gemini-3.5-transcribe",

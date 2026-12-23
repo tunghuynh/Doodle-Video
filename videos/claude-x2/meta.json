@@ -1,9 +1,23 @@
 {
  "id": "claude-x2",
  "title": "Claude x2: quà hay bài toán công suất?",
- "width": 720, "height": 1280, "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
  "durationInFrames": "auto",
- "voice": {"engine": "vieneu", "name": "Thiện Minh", "temperature": 0.75, "tempo": 1.08},
- "cover": {"hook": "Quà Noel\nhay **bài toán**?", "sub": "Claude x2 hạn mức"},
- "timing": {"lead": 0.3, "gap": 0.28, "tail": 1.4}
+ "voice": {
+  "engine": "gemini",
+  "voice": "Sadachbia",
+  "fallback": false,
+  "tempo": 1.1
+ },
+ "cover": {
+  "hook": "Quà Noel\nhay **bài toán**?",
+  "sub": "Claude x2 hạn mức"
+ },
+ "timing": {
+  "lead": 0.3,
+  "gap": 0.28,
+  "tail": 1.4
+ }
 }

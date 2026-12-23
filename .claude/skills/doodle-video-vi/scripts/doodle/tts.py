@@ -149,7 +149,13 @@ def run_gemini(lines, outdir, cfg, video):
                 raise TtsError("thiếu API key (điền config/tts.local.json hoặc đặt GEMINI_API_KEY)")
             raise TtsError(f"gọi Gemini lỗi ở câu {item['name']}: {e} (kiểm tra key, model và tên miền "
                            "generativelanguage.googleapis.com đã được cho phép)")
-        (outdir / f"{item['name']}.wav").write_bytes(gemini_audio(resp, int(g.get("sample_rate", 24000))))
+        wav = outdir / f"{item['name']}.wav"
+        wav.write_bytes(gemini_audio(resp, int(g.get("sample_rate", 24000))))
+        tempo = float(g.get("tempo", 1.0))
+        if tempo != 1.0:  # đọc nhanh/chậm hơn, giữ nguyên cao độ
+            tmp = wav.with_suffix(".tempo.wav")
+            sh(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", f"atempo={tempo}", "-c:a", "pcm_s16le", str(tmp)])
+            tmp.replace(wav)
 
 
 # ---------- engine: zerotts (offline, CPU) ----------
