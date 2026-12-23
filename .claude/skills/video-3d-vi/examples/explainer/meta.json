@@ -1,0 +1,16 @@
+{
+  "id": "explainer",
+  "title": "Claude x2 Giáng sinh",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "durationInFrames": 1020,
+  "captions": {
+    "enabled": false
+  },
+  "cover": {
+    "hook": "Claude tặng\n**x2** hạn mức\nGiáng sinh?",
+    "sub": "Quà lễ... hay máy đang rảnh?",
+    "seconds": 4
+  }
+}

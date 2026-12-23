@@ -36,16 +36,10 @@ def scale_for(v, scale, final):
     return round(FINAL_WIDTH / v.meta["width"], 4) if final else scale
 
 
-def gl_for(v):
-    """Cảnh 3D (@remotion/three) cần WebGL; máy không GPU dùng swangle."""
-    return "swangle" if "@remotion/three" in (v.dir / "scene.tsx").read_text(encoding="utf-8") else "-"
-
-
 def still(v: Video, frames, scale=1.0):
     ensure_kit()
     stage(v)
-    sh(["node", "stills.mjs", str(v.build), str(scale), chrome() or "-", *[str(f) for f in frames]], cwd=KIT,
-       env={"DOODLE_GL": gl_for(v)})
+    sh(["node", "stills.mjs", str(v.build), str(scale), chrome() or "-", *[str(f) for f in frames]], cwd=KIT)
 
 
 def render(v: Video, scale=1.0, final=False):
@@ -64,8 +58,6 @@ def render(v: Video, scale=1.0, final=False):
            f"--jpeg-quality={jq}", "--concurrency=2", f"--scale={scale}"]
     if chrome():
         cmd.append(f"--browser-executable={chrome()}")
-    if gl_for(v) != "-":
-        cmd.append(f"--gl={gl_for(v)}")
     log(f"render hình (scale {scale}, crf {crf})…")
     sh(cmd, cwd=KIT)
     tmp.rename(out)
@@ -81,8 +73,7 @@ def cover_png(v: Video, scale=1.0, final=False):
     ensure_kit()
     stage(v)
     frame = max(0, tl["coverFrames"] - 1)
-    sh(["node", "stills.mjs", str(v.build), str(scale_for(v, scale, final)), chrome() or "-", str(frame)], cwd=KIT,
-       env={"DOODLE_GL": gl_for(v)})
+    sh(["node", "stills.mjs", str(v.build), str(scale_for(v, scale, final)), chrome() or "-", str(frame)], cwd=KIT)
     out = v.dir / f"{v.name}-cover.png"
     shutil.copy2(v.build / f"still-{frame}.png", out)
     log(f"ảnh bìa: {out}")

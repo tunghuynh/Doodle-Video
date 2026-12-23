@@ -7,12 +7,10 @@ import {renderStill, selectComposition} from "@remotion/renderer";
 const [outDir, scale, browser, ...frames] = process.argv.slice(2);
 const browserExecutable = browser && browser !== "-" ? browser : undefined;
 
-const gl = process.env.DOODLE_GL;
-const chromiumOptions = gl && gl !== "-" ? {gl} : {};
 const serveUrl = await bundle({entryPoint: path.resolve("src/index.ts")});
-const composition = await selectComposition({serveUrl, id: "Video", browserExecutable, chromiumOptions});
+const composition = await selectComposition({serveUrl, id: "Video", browserExecutable});
 for (const f of frames) {
   const output = path.join(outDir, `still-${f}.png`);
-  await renderStill({composition, serveUrl, frame: Number(f), output, scale: Number(scale) || 1, browserExecutable, chromiumOptions});
+  await renderStill({composition, serveUrl, frame: Number(f), output, scale: Number(scale) || 1, browserExecutable});
   console.log(output);
 }

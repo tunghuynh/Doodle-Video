@@ -1,0 +1,31 @@
+{
+  "engine": "edge",
+  "fallback": true,
+  "edge": {
+    "name": "vi-VN-NamMinhNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+  },
+  "gemini": {
+    "model": "gemini-3.1-flash-tts-preview",
+    "voice": "Orus",
+    "prompt_mode": "profile",
+    "style": "ấm áp, rõ ràng, tự tin, chuyên nghiệp, giọng nam miền Bắc, không đọc như robot",
+    "sample_rate": 24000
+  },
+  "qa": {
+    "model": "gemini-3.5-transcribe",
+    "fallback_model": "gemini-3.8-flash",
+    "min_similarity": 0.88
+  },
+  "zerotts": {
+    "voice": "maichi",
+    "cfg_scale": 1.0
+  },
+  "vieneu": {
+    "name": "Ngọc Linh",
+    "pitch": 1.0,
+    "tempo": 1.0,
+    "temperature": 0.8
+  }
+}
