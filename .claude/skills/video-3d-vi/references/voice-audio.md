@@ -31,4 +31,3 @@ Câu ngắn, có dấu câu; số viết bằng chữ; tránh tiếng Anh/viết
 - edge-tts (aiohttp) bỏ qua proxy env: code đã truyền `proxy=$HTTPS_PROXY`; chạy lệnh `edge-tts` trần sẽ lỗi DNS.
 - Không dùng `sherpa_onnx` để phiên âm (lỗi "no frontend").
 - zerotts: `tokenizers` phải <1.0 (code tự hạ); model phải nằm trong thư mục thật (không symlink của cache HF) nên dùng `local_dir`.
-- Môi trường đám mây Claude Code: dán `references/cloud-setup.sh` vào ô "Script thiết lập" để cài sẵn zerotts + model (cache ~2 ngày; chỉ áp dụng cho phiên Code, chưa kiểm chứng với chat thường).

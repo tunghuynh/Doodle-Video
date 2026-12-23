@@ -1,6 +1,6 @@
 # Dựng hình: scene.tsx, timeline, SFX
 
-Ví dụ hoàn chỉnh: `examples/house/` (3 phần Title/House/Finale neo vào v1/v2/v3).
+Ví dụ hoàn chỉnh: `examples/cuuho/` (cảnh neo theo câu thoại bằng `lineFrame`).
 
 ## Thư viện `../doodle-kit`
 | Tên | Dùng để |
