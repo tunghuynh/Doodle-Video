@@ -80,7 +80,7 @@ def voice_config(meta):
     base = read_json(CONFIG / "voice.json")
     over = meta.get("voice", {})
     cfg = {"engine": over.get("engine", base["engine"]), "fallback": over.get("fallback", base.get("fallback", True))}
-    for eng in ("edge", "gemini", "zerotts", "qa"):
+    for eng in ("edge", "gemini", "zerotts", "vieneu", "qa"):
         sec = {**base.get(eng, {}), **(over.get(eng) if isinstance(over.get(eng), dict) else {})}
         if eng == cfg["engine"]:
             sec.update({k: v for k, v in over.items() if k in base.get(eng, {})})

@@ -1,0 +1,68 @@
+[
+ {
+  "name": "hook",
+  "text": "Claude nhân đôi hạn mức dịp Giáng sinh. Từ thiện à? Nhìn lịch là thấy, đây là cú xài công suất thừa rất khéo.",
+  "say": "Claude nhân đôi hạn mức dịp Giáng sinh. Từ thiện à? Nhìn lịch là thấy, đây là cú xài công suất thừa rất khéo."
+ },
+ {
+  "name": "v1",
+  "text": "Món quà này thật nha: từ 21/12, gói trả phí dùng được gấp đôi.",
+  "say": "Món quà này thật nha! Từ hai mươi mốt tháng mười hai, gói trả phí dùng được gấp đôi."
+ },
+ {
+  "name": "v2",
+  "text": "Kèm một lần reset, nhớ bấm trước 3 giờ chiều ngày 25.",
+  "say": "Kèm một lần reset, nhớ bấm trước ba giờ chiều ngày hai mươi lăm."
+ },
+ {
+  "name": "v3",
+  "text": "Còn API, usage credits và cloud bên thứ ba thì đứng ngoài.",
+  "pad": 0.3
+ },
+ {
+  "name": "v4",
+  "text": "Mỹ chiếm 23% lượt truy cập, và hơn 43% doanh nghiệp Mỹ trong dữ liệu Ramp đang trả tiền cho Anthropic.",
+  "say": "Mỹ chiếm hai mươi ba phần trăm lượt truy cập, và hơn bốn mươi ba phần trăm doanh nghiệp Mỹ trong dữ liệu Ramp đang trả tiền cho Anthropic."
+ },
+ {
+  "name": "v5",
+  "text": "Dịp lễ tới, dân văn phòng Âu Mỹ nghỉ dài. Máy mua rồi, để không cũng phí."
+ },
+ {
+  "name": "v6",
+  "text": "Theo mình đoán, tặng thêm lúc này chẳng tốn bao nhiêu.",
+  "pad": 0.3
+ },
+ {
+  "name": "v7",
+  "text": "Vậy ai còn thức cày? Việt Nam, Đông Á, Đông Nam Á, rồi Ấn Độ: nghỉ lễ ngắn, Tết lớn còn ở phía trước."
+ },
+ {
+  "name": "v8",
+  "text": "Vậy đây là tri ân, hay là lấy máy rảnh để giữ chân người dùng ở múi giờ lệch?"
+ },
+ {
+  "name": "v9",
+  "text": "Tháng 3 vừa rồi, Anthropic cũng từng nhân đôi đúng vào giờ thấp điểm đó.",
+  "say": "Tháng ba vừa rồi, Anthropic cũng từng nhân đôi đúng vào giờ thấp điểm đó.",
+  "pad": 0.3
+ },
+ {
+  "name": "v10",
+  "text": "Đó là tận dụng công suất theo mùa. Xài rộng quen tay, về mức cũ thấy chật, thế là dễ nâng gói."
+ },
+ {
+  "name": "v11",
+  "text": "Còn lượt mời dùng thử thì kéo thêm người mới."
+ },
+ {
+  "name": "v12",
+  "text": "Phân tích vui vậy thôi, mình được lợi thì cứ tranh thủ bào đi."
+ },
+ {
+  "name": "v13",
+  "text": "7 giờ sáng mùng 4 tháng 1 là về lại máng cũ đấy.",
+  "say": "Bảy giờ sáng mùng bốn tháng một là về lại máng cũ đấy.",
+  "pad": 0.4
+ }
+]

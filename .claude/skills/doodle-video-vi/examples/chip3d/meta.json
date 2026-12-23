@@ -1,0 +1,19 @@
+{
+  "id": "chip3d",
+  "title": "Hamster 3D",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "durationInFrames": "auto",
+  "voice": {
+    "engine": "vieneu",
+    "name": "Ngọc Linh",
+    "pitch": 1.12,
+    "tempo": 1.0,
+    "temperature": 0.75
+  },
+  "cover": {
+    "hook": "Ban ngày **ngoan**,\nđêm **xoẹt xoẹt**!",
+    "sub": "Chíp, bé hamster khó chiều"
+  }
+}

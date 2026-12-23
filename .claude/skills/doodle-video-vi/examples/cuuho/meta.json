@@ -1,0 +1,17 @@
+{
+ "id": "cuuho",
+ "title": "Cún cứu hộ",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "durationInFrames": "auto",
+ "voice": {
+  "engine": "vieneu",
+  "name": "Ngọc Linh",
+  "temperature": 0.75
+ },
+ "cover": {
+  "hook": "Mèo con **kẹt**\ntrên cây!\nAi **cứu** đây?",
+  "sub": "Cún Bắp ra tay!"
+ }
+}

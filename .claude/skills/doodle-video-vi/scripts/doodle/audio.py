@@ -3,7 +3,8 @@
 audio.json:
 {
   "bpm": 112, "music_gain": 0.55, "melody_from_step": 4,
-  "sfx": [{"type": "pop|sparkle|boing|scratch|whoosh", "at": "v2+0.3" | 1.5, "gain": 0.4, "d": 0.45}]
+  "style": "xmas_lofi" (tuỳ chọn; mặc định vòng C-Am-F-G), "sections": [{"at": "v3", "mode": "soft|full|bright"}],
+  "sfx": [{"type": "pop|sparkle|boing|scratch|whoosh|tick|stamp|bell", "at": "v2+0.3" | 1.5, "gain": 0.4, "d": 0.45}]
 }
 Giọng đọc lấy từ timeline (không khai báo trong audio.json). Nhạc tự nhỏ lại khi có giọng (ducking).
 Đầu ra build/mix.wav: stereo 44.1 kHz, chuẩn hoá ~-16 LUFS (loudnorm 2 lượt), đỉnh ≤ -1.5 dBTP.
@@ -96,6 +97,72 @@ def make_music(dur, bpm, melody_from):
     return music
 
 
+# ---------- nhạc lo-fi đêm Giáng sinh (audio.json: "style": "xmas_lofi") ----------
+def epiano(freq, d=1.6):
+    t = t_arr(d)
+    env = np.exp(-t * 2.2) * (1 - np.exp(-t * 90)) * np.minimum(1, (d - t) / 0.08)
+    trem = 1 + 0.08 * np.sin(2 * np.pi * 4.5 * t)
+    y = (np.sin(2 * np.pi * freq * t + 0.9 * np.exp(-t * 5) * np.sin(2 * np.pi * freq * t))
+         + 0.18 * np.sin(2 * np.pi * freq * 2.003 * t) * np.exp(-t * 4))
+    return (y * env * trem).astype(np.float32)
+
+
+def brush():
+    t = t_arr(0.18)
+    b, a = signal.butter(2, [1200 / (SR / 2), 5000 / (SR / 2)], "band")
+    return (signal.lfilter(b, a, rng.standard_normal(len(t))) * np.exp(-t * 24) * (1 - np.exp(-t * 200))).astype(np.float32)
+
+
+def sleigh():
+    t = t_arr(0.22)
+    y = sum(np.sin(2 * np.pi * f * t) for f in (4186.0, 5274.0, 6272.0, 7040.0))
+    jig = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 22 * t))
+    return (y / 4 * jig * np.exp(-t * 20)).astype(np.float32)
+
+
+def make_xmas(dur, bpm, sections):
+    """sections: [(giây, "full"|"soft"|"bright")] — soft = chỉ đàn + bass, bright = thêm chuông giai điệu."""
+    n = int(SR * dur)
+    music = np.zeros(n, np.float32)
+    beat = 60 / bpm
+    # Fmaj7  Em7  Dm7  Cmaj7
+    chords = [(41, [57, 60, 64, 65]), (40, [55, 59, 62, 64]), (38, [53, 57, 60, 62]), (36, [55, 59, 60, 64])]
+    tune = [76, None, 79, 76, None, 72, 74, None, 76, None, 72, None, 69, 72, None, None]
+    for step in range(int(dur / (beat / 2)) + 1):
+        swing = 0.12 * beat / 2 if step % 2 else 0.0
+        at = step * beat / 2 + swing
+        mode = "full"
+        for t0, m in sections:
+            if at >= t0:
+                mode = m
+        root, notes = chords[(step // 8) % 4]
+        if step % 8 == 0:
+            for k, nn in enumerate(notes):
+                place(music, epiano(midi(nn), beat * 3.6), at + k * 0.018, 0.17)
+        if step % 8 == 5 and mode != "soft":
+            for nn in notes[1:]:
+                place(music, epiano(midi(nn), beat * 1.2), at, 0.08)
+        if step % 8 in (0, 5):
+            place(music, bass(midi(root), 0.7), at, 0.42 if step % 8 == 0 else 0.26)
+        if mode != "soft":
+            if step % 8 in (0, 4):
+                place(music, kick(), at, 0.22)
+            if step % 4 == 2:
+                place(music, brush(), at, 0.11)
+            if step % 2 == 1:
+                place(music, hat(), at, 0.035)
+            if step % 4 == 2:
+                place(music, sleigh(), at, 0.028)
+        if mode == "bright":
+            nn = tune[step % 16]
+            if nn:
+                place(music, pluck(midi(nn + 12), 0.9, 0.5), at, 0.11)
+    fi, fo = int(0.4 * SR), int(1.2 * SR)
+    music[:fi] *= np.linspace(0, 1, fi)
+    music[-fo:] *= np.linspace(1, 0, fo)
+    return music
+
+
 # ---------- SFX ----------
 def pop(f0=700, f1=220, d=0.14, **_):
     t = t_arr(d)
@@ -138,7 +205,27 @@ def whoosh(d=0.5, **_):
     return (out * np.sin(np.pi * t / d) ** 2 * 3).astype(np.float32)
 
 
-SFX = {"pop": pop, "sparkle": sparkle, "boing": boing, "scratch": scratch, "whoosh": whoosh}
+def tick(**_):
+    t = t_arr(0.04)
+    return (np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 170)).astype(np.float32)
+
+
+def stamp(**_):
+    t = t_arr(0.18)
+    f = 70 + 120 * np.exp(-t * 40)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26)
+            + 0.25 * rng.standard_normal(len(t)) * np.exp(-t * 90)).astype(np.float32)
+
+
+def bell(**_):
+    t = t_arr(1.1)
+    y = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d)
+            for f, a, d in ((1318.5, 1.0, 4), (2637.0, 0.4, 7), (3951.0, 0.2, 10)))
+    return (y / 1.6 * (1 - np.exp(-t * 600))).astype(np.float32)
+
+
+SFX = {"pop": pop, "sparkle": sparkle, "boing": boing, "scratch": scratch, "whoosh": whoosh,
+       "tick": tick, "stamp": stamp, "bell": bell}
 
 
 def load(path):
@@ -158,7 +245,10 @@ def load(path):
 def render_raw(cfg, out):
     dur = cfg["duration"]
     n = int(SR * dur)
-    music = make_music(dur, cfg.get("bpm", 112), cfg.get("melody_from_step", 4))
+    if cfg.get("style") == "xmas_lofi":
+        music = make_xmas(dur, cfg.get("bpm", 86), cfg.get("sections_s", []))
+    else:
+        music = make_music(dur, cfg.get("bpm", 112), cfg.get("melody_from_step", 4))
     sfx = np.zeros(n, np.float32)
     for e in cfg.get("sfx", []):
         args = {k: v for k, v in e.items() if k not in ("type", "at", "gain")}
@@ -207,6 +297,7 @@ def mix(v: Video):
     cfg["voice"] = [{"wav": str(v.build / "voice" / f"{n}.wav"), "at": span["start"]} for n, span in tl["lines"].items()]
     try:
         cfg["sfx"] = [{**e, "at_s": resolve(e["at"], tl)} for e in cfg.get("sfx", [])]
+        cfg["sections_s"] = [(resolve(e["at"], tl), e["mode"]) for e in cfg.get("sections", [])]
     except ValueError as err:
         die(f"audio.json: {err}")
     key = sha(json.dumps(cfg, sort_keys=True), __file__, *[__import__("pathlib").Path(x["wav"]) for x in cfg["voice"]])

@@ -21,5 +21,11 @@
   "zerotts": {
     "voice": "maichi",
     "cfg_scale": 1.0
+  },
+  "vieneu": {
+    "name": "Ngọc Linh",
+    "pitch": 1.0,
+    "tempo": 1.0,
+    "temperature": 0.8
   }
 }

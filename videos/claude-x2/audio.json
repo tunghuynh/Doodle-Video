@@ -1,0 +1,281 @@
+{
+ "style": "xmas_lofi",
+ "bpm": 86,
+ "music_gain": 0.5,
+ "sections": [
+  {
+   "at": 0,
+   "mode": "full"
+  },
+  {
+   "at": "v5",
+   "mode": "soft"
+  },
+  {
+   "at": "v7",
+   "mode": "full"
+  },
+  {
+   "at": "v12",
+   "mode": "bright"
+  }
+ ],
+ "sfx": [
+  {
+   "type": "bell",
+   "at": "hook+0.35",
+   "gain": 0.22
+  },
+  {
+   "type": "pop",
+   "at": "hook+0.6",
+   "gain": 0.35
+  },
+  {
+   "type": "pop",
+   "at": "v1",
+   "gain": 0.4
+  },
+  {
+   "type": "sparkle",
+   "at": "v1+0.55",
+   "gain": 0.18
+  },
+  {
+   "type": "pop",
+   "at": "v2",
+   "gain": 0.35
+  },
+  {
+   "type": "tick",
+   "at": "v2+0.55",
+   "gain": 0.12
+  },
+  {
+   "type": "tick",
+   "at": "v2+0.95",
+   "gain": 0.12
+  },
+  {
+   "type": "tick",
+   "at": "v2+1.35",
+   "gain": 0.12
+  },
+  {
+   "type": "tick",
+   "at": "v2+1.75",
+   "gain": 0.12
+  },
+  {
+   "type": "scratch",
+   "at": "v3-0.1",
+   "gain": 0.03,
+   "d": 0.35
+  },
+  {
+   "type": "stamp",
+   "at": "v3+0.85",
+   "gain": 0.3
+  },
+  {
+   "type": "stamp",
+   "at": "v3+1.70",
+   "gain": 0.3
+  },
+  {
+   "type": "stamp",
+   "at": "v3+2.55",
+   "gain": 0.3
+  },
+  {
+   "type": "scratch",
+   "at": "v4-0.05",
+   "gain": 0.03,
+   "d": 0.7
+  },
+  {
+   "type": "pop",
+   "at": "v4+0.45",
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "at": "v4.end-2.6",
+   "gain": 0.3
+  },
+  {
+   "type": "tick",
+   "at": "v5+0.25",
+   "gain": 0.2
+  },
+  {
+   "type": "tick",
+   "at": "v5+0.55",
+   "gain": 0.2
+  },
+  {
+   "type": "tick",
+   "at": "v5+0.85",
+   "gain": 0.2
+  },
+  {
+   "type": "tick",
+   "at": "v5+1.15",
+   "gain": 0.2
+  },
+  {
+   "type": "tick",
+   "at": "v5+1.45",
+   "gain": 0.2
+  },
+  {
+   "type": "whoosh",
+   "at": "v5.end-1.9",
+   "gain": 0.08,
+   "d": 0.6
+  },
+  {
+   "type": "stamp",
+   "at": "v6.end-0.2",
+   "gain": 0.28
+  },
+  {
+   "type": "whoosh",
+   "at": "v7-0.2",
+   "gain": 0.08,
+   "d": 0.5
+  },
+  {
+   "type": "tick",
+   "at": "v7+1.20",
+   "gain": 0.22
+  },
+  {
+   "type": "tick",
+   "at": "v7+1.50",
+   "gain": 0.22
+  },
+  {
+   "type": "tick",
+   "at": "v7+1.80",
+   "gain": 0.22
+  },
+  {
+   "type": "tick",
+   "at": "v7+2.10",
+   "gain": 0.22
+  },
+  {
+   "type": "tick",
+   "at": "v7+2.40",
+   "gain": 0.22
+  },
+  {
+   "type": "tick",
+   "at": "v7+2.70",
+   "gain": 0.22
+  },
+  {
+   "type": "tick",
+   "at": "v7+3.00",
+   "gain": 0.22
+  },
+  {
+   "type": "scratch",
+   "at": "v8-0.1",
+   "gain": 0.03,
+   "d": 0.45
+  },
+  {
+   "type": "pop",
+   "at": "v9",
+   "gain": 0.35
+  },
+  {
+   "type": "bell",
+   "at": "v9+0.7",
+   "gain": 0.12
+  },
+  {
+   "type": "pop",
+   "at": "v10+0.2",
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "at": "v10+1.7",
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "at": "v10+3.2",
+   "gain": 0.3
+  },
+  {
+   "type": "pop",
+   "at": "v10+4.6",
+   "gain": 0.3
+  },
+  {
+   "type": "whoosh",
+   "at": "v11+0.2",
+   "gain": 0.08,
+   "d": 0.8
+  },
+  {
+   "type": "pop",
+   "at": "v12",
+   "gain": 0.3
+  },
+  {
+   "type": "tick",
+   "at": "v12+0.20",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+0.42",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+0.64",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+0.86",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+1.08",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+1.30",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+1.52",
+   "gain": 0.1
+  },
+  {
+   "type": "tick",
+   "at": "v12+1.74",
+   "gain": 0.1
+  },
+  {
+   "type": "bell",
+   "at": "v13",
+   "gain": 0.3
+  },
+  {
+   "type": "sparkle",
+   "at": "v13+0.8",
+   "gain": 0.2
+  }
+ ]
+}

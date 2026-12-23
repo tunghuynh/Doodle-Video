@@ -36,8 +36,14 @@ Mọi video mở đầu bằng ảnh bìa thể hiện hook (câu gây tò mò/l
 - **Dọc 9:16**, 720x1280, 30 fps. Ngang chỉ khi người dùng nói rõ. Vùng an toàn x 60–620, y 160–1050; **phụ đề nằm y≈1000** nên nội dung chính để cao hơn.
 - **Nét vẽ tay tĩnh, không rung**: `Draw` và nhân vật tự ngoằn nghèo nhẹ qua `sketch()`; không dùng filter nhiễu động (gây nhấp nháy).
 - **Watermark "tunghuynh.net"** ở dưới cùng: `DoodleCanvas` tự thêm; chỉ `watermark={false}` khi người dùng nói rõ bỏ. Chữ và phụ đề dùng font viết tay Pangolin (đủ dấu Việt). Phụ đề bật mặc định (`meta.captions.enabled=false` để tắt).
-- Giọng: `edge` (mặc định) | `zerotts` | `gemini`; người dùng chọn tuỳ ý, đổi một lần bằng `--engine`. Lỗi thì tự rơi gemini → edge → zerotts (zerotts → edge). zerotts chạy offline trên CPU, chậm (~4x thời gian thực trên 2 lõi), model ~1 GB tải lại ở mỗi chat mới.
+- Giọng: `edge` (mặc định) | `zerotts` | `gemini` | `vieneu`; người dùng chọn tuỳ ý, đổi một lần bằng `--engine`. Lỗi thì tự rơi gemini → edge → zerotts (zerotts → edge). zerotts chạy offline trên CPU, chậm (~4x thời gian thực trên 2 lõi), model ~1 GB tải lại ở mỗi chat mới.
 - **Mọi dòng "⚠ CẢNH BÁO" trong kết quả PHẢI báo người dùng** (đổi giọng dự phòng, giọng lệch lời, âm lượng…).
 - **API key Gemini**: chỉ ở `GEMINI_API_KEY` hoặc `config/tts.local.json`. Không in ra, không ghi vào scene/zip/bộ nhớ/tin nhắn/lệnh hiển thị; không đòi người dùng dán key vào chat.
 - Video ngắn 8–20 s; render đầy đủ một lần sau khi xem `still`. Tên file giao chỉ gồm chữ, số, khoảng trắng, `. _ -`.
 - Chưa nghe/xem được gì thì nói rõ, không tuyên bố đã nghe thử.
+
+## Cảnh 3D toon (Three.js)
+Khi người dùng muốn hoạt hình 3D: xem `examples/chip3d/` (nhân vật chibi, phòng, camera di chuyển, viền nét tay). Dùng `ThreeCanvas` từ `@remotion/three` đặt trong `<foreignObject>`; mọi chuyển động tính từ `useCurrentFrame()` (không dùng `useFrame`). `still`/`render` tự bật `--gl=swangle`; render chậm hơn 2D (video ~25 s ở 1080x1920 mất khoảng 3–4 phút).
+
+## Giọng VieNeu
+`meta.voice = {"engine":"vieneu","name":"Ngọc Linh","pitch":1.12,"temperature":0.75}`; chạy offline trong venv riêng (`vieneu==3.9.0`, `tokenizers<1.0`), tải model từ huggingface.co. Không có giọng trẻ con sẵn: nâng `pitch` (quá ~1.12 dễ méo chữ). Mỗi câu trong `lines.json` có thể thêm `"say"` (bản để đọc, thêm dấu câu cho diễn cảm; phụ đề vẫn dùng `text`), `"pitch"`, `"tempo"`. Kết quả mỗi lần đọc hơi khác nhau: nghe/phiên âm lại trước khi giao.
