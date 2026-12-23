@@ -30,5 +30,5 @@ def load():
 jobs = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 model = load()
 for it in jobs["items"]:
-    model.save(model.infer(it["text"], voice=jobs["voice"], temperature=jobs["temperature"]), it["out"])
+    model.save(model.infer(it["text"], voice=it.get("voice", jobs["voice"]), temperature=jobs["temperature"]), it["out"])
     print("xong", it["out"], flush=True)

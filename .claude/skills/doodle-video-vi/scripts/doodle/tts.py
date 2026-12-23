@@ -220,7 +220,7 @@ def run_vieneu(lines, outdir, cfg, video):
     c = cfg["vieneu"]
     jobs = outdir / "vieneu-jobs.json"
     write_json(jobs, {"voice": c["name"], "temperature": float(c.get("temperature", 0.8)),
-                      "items": [{"text": ln.get("say", ln["text"]), "out": str(outdir / f"{ln['name']}.raw.wav")}
+                      "items": [{"text": ln.get("say", ln["text"]), "voice": ln.get("voice", c["name"]), "out": str(outdir / f"{ln['name']}.raw.wav")}
                                 for ln in lines]})
     log("VieNeu-TTS chạy CPU (lần đầu phải tải model)…")
     sh([str(vieneu_python()), "-I", str(Path(__file__).with_name("vieneu_worker.py")), str(jobs)])

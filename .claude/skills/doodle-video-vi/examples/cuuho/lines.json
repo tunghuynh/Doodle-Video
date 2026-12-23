@@ -1,0 +1,41 @@
+[
+ {
+  "name": "hook",
+  "text": "Mèo con kẹt trên cây, ai cứu đây?",
+  "say": "Ôi! Mèo con kẹt trên cây rồi, ai cứu bạn ấy đây?",
+  "voice": "Ngọc Linh",
+  "pitch": 1.1
+ },
+ {
+  "name": "v1",
+  "text": "Cứu mình với! Cao quá, mình không xuống được!",
+  "say": "Cứu mình với! Cao quá à, mình không xuống được!",
+  "voice": "Trúc Ly",
+  "pitch": 1.18,
+  "pad": 0.3
+ },
+ {
+  "name": "v2",
+  "text": "Đừng lo, đội cứu hộ Bắp tới liền đây!",
+  "voice": "Hải Đăng",
+  "pitch": 1.16,
+  "tempo": 1.06,
+  "pad": 0.5
+ },
+ {
+  "name": "v3",
+  "text": "Em cứ nhảy xuống, anh đỡ cho. Một, hai, ba!",
+  "say": "Em cứ nhảy xuống đi, anh đỡ cho! Một... hai... ba!",
+  "voice": "Hải Đăng",
+  "pitch": 1.16,
+  "pad": 1.6
+ },
+ {
+  "name": "v4",
+  "text": "Thành công rồi! Nhớ nhé, đừng trèo cao một mình nha.",
+  "say": "Thành công rồi nè! Các bạn nhỏ nhớ nhé, đừng trèo cao một mình nha!",
+  "voice": "Ngọc Linh",
+  "pitch": 1.1,
+  "pad": 1.4
+ }
+]
